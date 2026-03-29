@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Modify Scholar | Academic Curator{% endblock %}
+
+{% block content %}
+
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-10">
+    <div>
+        <nav class="flex items-center gap-2 text-xs font-medium text-on-surface-variant mb-2">
+            <span>Academic Portal</span>
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+            <a href="{{ url_for('index') }}" class="hover:text-primary transition-colors">Student Roster</a>
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+            <span class="text-primary font-semibold">Modify Record</span>
+        </nav>
+        <h2 class="text-4xl font-bold tracking-tight text-on-surface">Update Scholar Record</h2>
+    </div>
+</div>
+
+<!-- Form Card Layout -->
+<div class="max-w-2xl bg-surface-container-high/30 rounded-2xl p-1 border border-surface-container shadow-sm">
+    <div class="bg-surface-container-lowest rounded-xl p-8 sm:p-10">
+        
+        <p class="text-on-surface-variant mb-8 text-sm">Modifying registry entry for ID STU-{{ "%04d" | format(student['id']) }}. All fields are required.</p>
+        
+        <form action="{{ url_for('edit', id=student['id']) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            
+            <!-- Profile Photo Upload -->
+            <div>
+                <label class="block text-sm font-semibold text-on-surface mb-3">Scholar Portrait <span class="text-slate-400 font-normal">(optional)</span></label>
+                <div class="flex items-start gap-6">
+                    <!-- Photo Preview Circle -->
+                    <div class="relative flex-shrink-0">
+                        <div id="photo-preview-container" 
+                             class="w-24 h-24 rounded-full {{ 'border-solid border-primary/30' if student['photo'] else 'border-dashed border-slate-300' }} border-2 flex items-center justify-center bg-slate-50 overflow-hidden transition-all duration-300 hover:border-primary/50 cursor-pointer"
+                             onclick="document.getElementById('photo-input').click()">
+                            <div id="photo-placeholder" class="flex flex-col items-center gap-1 {{ 'hidden' if student['photo'] else '' }}">
+                                <span class="material-symbols-outlined text-3xl text-slate-300">add_a_photo</span>
+                                <span class="text-[10px] text-slate-400 font-medium">Add Photo</span>
+                            </div>
+                            {% if student['photo'] %}
+                            <img id="photo-preview" src="{{ url_for('uploaded_file', filename=student['photo']) }}" alt="Preview" class="w-full h-full object-cover">
+                            {% else %}
+                            <img id="photo-preview" src="#" alt="Preview" class="w-full h-full object-cover hidden">
+                            {% endif %}
+                        </div>
+                        <!-- Remove button -->
+                        <button type="button" id="remove-photo-btn" 
+                                class="{{ '' if student['photo'] else 'hidden' }} absolute -top-1 -right-1 w-6 h-6 bg-error text-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform"
+                                onclick="removePhoto()">
+                            <span class="material-symbols-outlined text-sm">close</span>
+                        </button>
+                    </div>
+                    <!-- Upload Instructions -->
+                    <div class="flex-1 pt-2">
+                        <input type="file" id="photo-input" name="photo" accept="image/*" class="hidden" onchange="previewPhoto(this)">
+                        <input type="hidden" id="remove-photo-flag" name="remove_photo" value="">
+                        <button type="button" onclick="document.getElementById('photo-input').click()" 
+                                class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-lg">upload</span>
+                            {{ 'Change Image' if student['photo'] else 'Choose Image' }}
+                        </button>
+                        <p class="text-xs text-slate-400 leading-relaxed">JPG, PNG, GIF or WebP. Max 5MB.<br>Square images work best.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scholar Name -->
+            <div>
+                <label for="name" class="block text-sm font-semibold text-on-surface mb-2">Legal/Full Name</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">person</span>
+                    <input type="text" id="name" name="name" value="{{ student['name'] }}" required 
+                        class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-all shadow-sm">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Age -->
+                <div>
+                    <label for="age" class="block text-sm font-semibold text-on-surface mb-2">Age</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">cake</span>
+                        <input type="number" id="age" name="age" value="{{ student['age'] }}" required min="1" max="150"
+                            class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-all shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Discipline/Course -->
+                <div>
+                    <label for="course" class="block text-sm font-semibold text-on-surface mb-2">Academic Discipline</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">menu_book</span>
+                        <input type="text" id="course" name="course" value="{{ student['course'] }}" required 
+                            class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-all shadow-sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="pt-8 border-t border-slate-100 flex items-center gap-4">
+                <button type="submit" class="bg-signature-gradient text-white px-8 py-3 rounded-xl font-semibold shadow-lg shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">save</span>
+                    Save Modifications
+                </button>
+                <a href="{{ url_for('index') }}" class="px-6 py-3 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    Discard
+                </a>
+            </div>
+            
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+<script>
+    function previewPhoto(input) {
+        const preview = document.getElementById('photo-preview');
+        const placeholder = document.getElementById('photo-placeholder');
+        const removeBtn = document.getElementById('remove-photo-btn');
+        const container = document.getElementById('photo-preview-container');
+        const removeFlag = document.getElementById('remove-photo-flag');
+        
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                removeBtn.classList.remove('hidden');
+                container.classList.remove('border-dashed', 'border-slate-300');
+                container.classList.add('border-solid', 'border-primary/30');
+                removeFlag.value = '';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function removePhoto() {
+        const preview = document.getElementById('photo-preview');
+        const placeholder = document.getElementById('photo-placeholder');
+        const removeBtn = document.getElementById('remove-photo-btn');
+        const container = document.getElementById('photo-preview-container');
+        const input = document.getElementById('photo-input');
+        const removeFlag = document.getElementById('remove-photo-flag');
+        
+        preview.src = '#';
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        removeBtn.classList.add('hidden');
+        container.classList.add('border-dashed', 'border-slate-300');
+        container.classList.remove('border-solid', 'border-primary/30');
+        input.value = '';
+        removeFlag.value = '1';
+    }
+</script>

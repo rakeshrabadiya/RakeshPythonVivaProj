@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Academic Curator | Student Roster</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#7e3000",
+              "secondary-fixed-dim": "#c3c0ff",
+              "inverse-primary": "#c3c0ff",
+              "outline-variant": "#c7c4d8",
+              "on-secondary-container": "#454386",
+              "on-surface": "#191c1e",
+              "surface": "#f7f9fb",
+              "primary-fixed-dim": "#c3c0ff",
+              "outline": "#777587",
+              "on-tertiary-fixed-variant": "#7b2f00",
+              "on-tertiary": "#ffffff",
+              "secondary": "#58579b",
+              "surface-variant": "#e0e3e5",
+              "error": "#ba1a1a",
+              "primary-container": "#4f46e5",
+              "on-tertiary-fixed": "#351000",
+              "on-error": "#ffffff",
+              "inverse-surface": "#2d3133",
+              "background": "#f7f9fb",
+              "tertiary-container": "#a44100",
+              "surface-container-high": "#e6e8ea",
+              "secondary-fixed": "#e2dfff",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed-variant": "#3323cc",
+              "primary": "#3525cd",
+              "error-container": "#ffdad6",
+              "on-background": "#191c1e",
+              "surface-tint": "#4d44e3",
+              "primary-fixed": "#e2dfff",
+              "on-secondary-fixed-variant": "#413f82",
+              "on-error-container": "#93000a",
+              "inverse-on-surface": "#eff1f3",
+              "surface-container-lowest": "#ffffff",
+              "secondary-container": "#b6b4ff",
+              "tertiary-fixed-dim": "#ffb695",
+              "on-tertiary-container": "#ffd2be",
+              "on-primary-container": "#dad7ff",
+              "tertiary-fixed": "#ffdbcc",
+              "surface-container-highest": "#e0e3e5",
+              "surface-bright": "#f7f9fb",
+              "surface-dim": "#d8dadc",
+              "surface-container-low": "#f2f4f6",
+              "on-secondary-fixed": "#140f54",
+              "on-surface-variant": "#464555",
+              "on-primary-fixed": "#0f0069",
+              "on-primary": "#ffffff",
+              "surface-container": "#eceef0"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-signature-gradient {
+            background: linear-gradient(135deg, #3525cd 0%, #4f46e5 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- SideNavBar (Authority: JSON & Design System) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-signature-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-indigo-900 dark:text-indigo-100 leading-none">Academic Curator</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Institutional Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans text-sm font-medium tracking-tight">Dashboard</span>
+</a>
+<a class="bg-slate-200 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-sans text-sm font-medium tracking-tight">Students</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-sans text-sm font-medium tracking-tight">Courses</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-sans text-sm font-medium tracking-tight">Reports</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-sm font-medium tracking-tight">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<div class="p-4 rounded-xl bg-indigo-50 dark:bg-slate-800/50">
+<p class="text-xs font-semibold text-indigo-900 dark:text-indigo-200">System Status</p>
+<div class="flex items-center gap-2 mt-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-xs text-indigo-700 dark:text-indigo-300">All modules active</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON & Design System) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-8">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl group-focus-within:text-indigo-600 transition-colors">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-900 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-indigo-500/20 placeholder:text-slate-500" placeholder="Search students, courses, or files..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-sm font-semibold text-on-surface leading-none">Dr. Alistair Vance</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Dean of Admissions</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up professional headshot of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_uTXZqPgfOy_pZnEcQRTO9mhWMDGrnCuStgEG0NG60QrsJ5t0w6w02oNVbigaVu9N5lFFhDWv2Bs9YiPEM_0-hC8SCCm07kTLlk-LjrTKCNWN74RzsP8O_vYXwrFbc01RPxej0kv9IAyJg_OS4slgIDhYrim6eEY5SWHKxdaGGWl1MQjP4nFJ2jaeuKwkJe_v6CZUGIptpewL-sZcMVDElC-u2o0c9qAVYU1me8RtbbvsBC_P9vCc1J-yWo18yHNqXMoxXEGnGM4w"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-8 min-h-screen">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<nav class="flex items-center gap-2 text-xs font-medium text-on-surface-variant mb-2">
+<span>Academic Portal</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary">Student Roster</span>
+</nav>
+<h2 class="text-4xl font-bold tracking-tight text-on-surface">Student Roster</h2>
+</div>
+<button class="bg-signature-gradient text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-xl">person_add</span>
+                Add New Student
+            </button>
+</div>
+<!-- Metrics Grid (Bento Style & Tonal Stacking) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- Total Enrollment -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between min-h-[160px] relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Total Enrollment</p>
+<div class="flex items-baseline gap-3">
+<span class="text-5xl font-bold tracking-tighter text-on-surface">1,284</span>
+<div class="flex items-center gap-1 text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+                            12%
+                        </div>
+</div>
+<p class="text-sm text-on-surface-variant mt-2">Vs. last semester (1,146 students)</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl">groups</span>
+</div>
+</div>
+<!-- Active Courses -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between min-h-[160px] relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Active Courses</p>
+<div class="flex items-baseline gap-3">
+<span class="text-5xl font-bold tracking-tighter text-on-surface">48</span>
+<div class="flex items-center gap-1 text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-xs">add</span>
+                            2
+                        </div>
+</div>
+<p class="text-sm text-on-surface-variant mt-2">New curriculum additions this month</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl">auto_stories</span>
+</div>
+</div>
+<!-- Retention Rate (Bonus Metric) -->
+<div class="bg-primary text-white p-8 rounded-xl flex flex-col justify-between min-h-[160px] relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-xs font-bold uppercase tracking-widest text-indigo-200 mb-4">Retention Rate</p>
+<div class="flex items-baseline gap-3">
+<span class="text-5xl font-bold tracking-tighter">94.2%</span>
+</div>
+<p class="text-sm text-indigo-100 mt-2">Top 5% of regional institutions</p>
+</div>
+<div class="absolute right-0 bottom-0 opacity-20">
+<svg fill="none" height="80" viewbox="0 0 120 80" width="120" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 80C20 70 30 40 50 45C70 50 80 20 120 0V80H0Z" fill="white" fill-opacity="0.2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Student Data Table (No Border Rule) -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden p-1">
+<div class="bg-surface-container-lowest rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/30">
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant">ID</th>
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Student Name</th>
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Course</th>
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-transparent">
+<!-- Jane Smith -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-300">
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">#SC-2901</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-indigo-700">JS</div>
+<span class="text-base font-bold text-on-surface">Jane Smith</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
+                                    Computer Science
+                                </span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium">Enrolled</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-indigo-600 hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Marcus Aurelius -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-300">
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">#PH-1102</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-indigo-700">MA</div>
+<span class="text-base font-bold text-on-surface">Marcus Aurelius</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">
+                                    Philosophy
+                                </span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium">Enrolled</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-indigo-600 hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Elena Lovelace -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-300">
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">#DS-4491</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-indigo-700">EL</div>
+<span class="text-base font-bold text-on-surface">Elena Lovelace</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+                                    Data Science
+                                </span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium">Enrolled</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-indigo-600 hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- David Kim -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-300">
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">#SE-8820</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-indigo-700">DK</div>
+<span class="text-base font-bold text-on-surface">David Kim</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
+                                    Software Engineering
+                                </span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-amber-400"></div>
+<span class="text-sm font-medium">On Leave</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-indigo-600 hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Sarah Miller -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-300">
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">#GD-3301</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-indigo-700">SM</div>
+<span class="text-base font-bold text-on-surface">Sarah Miller</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700">
+                                    Graphic Design
+                                </span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium">Enrolled</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-indigo-600 hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination/Footer -->
+<div class="px-8 py-5 flex items-center justify-between">
+<p class="text-xs font-medium text-on-surface-variant">Showing 5 of 1,284 students</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface-variant text-xs font-bold transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface-variant text-xs font-bold transition-colors">3</button>
+<span class="text-on-surface-variant px-1">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface-variant text-xs font-bold transition-colors">257</button>
+</div>
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual System Toast (Editorial Style) -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="bg-white/80 backdrop-blur-md p-4 rounded-xl shadow-2xl flex items-center gap-4 max-w-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Data Synced</p>
+<p class="text-xs text-on-surface-variant">Last roster update 2 minutes ago.</p>
+</div>
+<button class="ml-4 text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+</div>
+</body></html>
